@@ -1,0 +1,65 @@
+﻿@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@keyframes starDrift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-80px, -140px, 0);
+  }
+}
+
+@keyframes starDriftFast {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(110px, -90px, 0);
+  }
+}
+
+@keyframes twinkle {
+  0% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.65;
+  }
+  100% {
+    opacity: 0.35;
+  }
+}
+
+.animated-stars {
+  background-image:
+    radial-gradient(1px 1px at 8% 12%, rgba(255, 255, 255, 0.75) 100%, transparent),
+    radial-gradient(1px 1px at 18% 72%, rgba(255, 255, 255, 0.7) 100%, transparent),
+    radial-gradient(1.4px 1.4px at 26% 38%, rgba(255, 255, 255, 0.95) 100%, transparent),
+    radial-gradient(1px 1px at 34% 82%, rgba(196, 181, 253, 0.85) 100%, transparent),
+    radial-gradient(1.3px 1.3px at 43% 22%, rgba(255, 255, 255, 0.85) 100%, transparent),
+    radial-gradient(1px 1px at 52% 64%, rgba(255, 255, 255, 0.7) 100%, transparent),
+    radial-gradient(1.4px 1.4px at 61% 30%, rgba(224, 231, 255, 0.9) 100%, transparent),
+    radial-gradient(1px 1px at 71% 76%, rgba(255, 255, 255, 0.75) 100%, transparent),
+    radial-gradient(1.2px 1.2px at 82% 44%, rgba(196, 181, 253, 0.9) 100%, transparent),
+    radial-gradient(1px 1px at 91% 18%, rgba(255, 255, 255, 0.72) 100%, transparent);
+  opacity: 0.58;
+  animation: starDrift 80s linear infinite, twinkle 7s ease-in-out infinite;
+}
+
+.animated-stars-fast {
+  transform: scale(1.15);
+  opacity: 0.36;
+  filter: blur(0.2px);
+  animation: starDriftFast 60s linear infinite reverse, twinkle 5.5s ease-in-out infinite;
+}
+
+.animated-dots {
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.12) 1px, transparent 1.2px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(circle at 50% 30%, black 35%, transparent 88%);
+  opacity: 0.22;
+  animation: twinkle 8s ease-in-out infinite;
+}
